@@ -83,13 +83,13 @@ export default function Hero() {
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"
-        style={{ background: 'radial-gradient(ellipse 70% 60% at 50% 45%, rgba(190,232,255,0.6) 0%, rgba(120,200,255,0.4) 18%, rgba(96,186,255,0.22) 38%, rgba(96,186,255,0.09) 60%, rgba(96,186,255,0.025) 82%, rgba(96,186,255,0) 100%)' }}
+        style={{ background: 'radial-gradient(ellipse 70% 60% at 50% 45%, rgba(190,232,255,0.5) 0%, rgba(120,200,255,0.33) 18%, rgba(96,186,255,0.18) 38%, rgba(96,186,255,0.07) 60%, rgba(96,186,255,0.02) 82%, rgba(96,186,255,0) 100%)' }}
       />
       <img
         src="/title.png"
         alt="SPINDOWN"
         className="relative w-[min(880px,92vw)] h-auto object-contain select-none"
-        style={{ filter: 'drop-shadow(0 0 12px rgba(255,255,255,0.7)) drop-shadow(0 0 42px rgba(190,232,255,0.6))' }}
+        style={{ filter: 'drop-shadow(0 0 11px rgba(255,255,255,0.58)) drop-shadow(0 0 38px rgba(190,232,255,0.48))' }}
         draggable={false}
       />
 
@@ -103,7 +103,7 @@ export default function Hero() {
         <div
           aria-hidden
           className="pointer-events-none absolute left-1/2 top-1/2 h-[120%] w-[120%] -translate-x-1/2 -translate-y-1/2"
-          style={{ background: 'radial-gradient(circle, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.65) 12%, rgba(255,230,230,0.4) 25%, rgba(255,190,190,0.17) 40%, rgba(255,255,255,0.05) 55%, rgba(255,255,255,0) 68%)' }}
+          style={{ background: 'radial-gradient(circle, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0.52) 12%, rgba(255,230,230,0.32) 25%, rgba(255,190,190,0.13) 40%, rgba(255,255,255,0.04) 55%, rgba(255,255,255,0) 68%)' }}
         />
         <Canvas camera={{ position: [0, 0, 6], fov: 50 }}>
           <ambientLight intensity={0.5} />
