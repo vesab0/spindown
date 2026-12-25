@@ -19,6 +19,7 @@ export default async function (req) {
     const headers = new Headers()
     headers.set('Content-Type', ct)
     headers.set('Cross-Origin-Resource-Policy', 'same-origin')
+    headers.set('Cache-Control', 'public, max-age=86400, s-maxage=86400')
 
     return new Response(buffer, { status: 200, headers })
   } catch (e) {
