@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import SmartImage from './SmartImage'
 import YouTubeEmbed from './YouTubeEmbed'
+import SideNav from './SideNav'
 
 const navSections = [
   { id: 'surviving', label: 'Surviving a jam' },
@@ -10,55 +11,6 @@ const navSections = [
   { id: 'godot', label: 'Learn Godot' },
   { id: 'art', label: '2D art & animation' },
 ]
-
-function SideNav() {
-  const [active, setActive] = useState(navSections[0].id)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id)
-        })
-      },
-      { rootMargin: '-40% 0px -55% 0px' },
-    )
-    navSections.forEach(({ id }) => {
-      const el = document.getElementById(id)
-      if (el) observer.observe(el)
-    })
-    return () => observer.disconnect()
-  }, [])
-
-  return (
-    <aside className="fixed left-3 top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-4 xl:flex xl:left-6">
-      {navSections.map(({ id, label }) => {
-        const isActive = active === id
-        return (
-          <button
-            key={id}
-            type="button"
-            onClick={() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })}
-            className="group flex items-center gap-3 text-left"
-          >
-            <span
-              className={`h-3 w-3 shrink-0 transition-colors ${
-                isActive ? 'bg-[#D93A44]' : 'bg-white/30 group-hover:bg-white/70'
-              }`}
-            />
-            <span
-              className={`whitespace-nowrap font-akshar text-[15px] font-bold leading-none transition-colors ${
-                isActive ? 'text-white' : 'text-white/50 group-hover:text-white/80'
-              }`}
-            >
-              {label}
-            </span>
-          </button>
-        )
-      })}
-    </aside>
-  )
-}
 
   const games = [
   { title: 'lineoff', href: 'https://kultisti.itch.io/lineoff', image: (src => src.startsWith('http') ? `/proxy/?u=${encodeURIComponent(src)}` : src)('https://img.itch.zone/aW1hZ2UvMTE1OTM1MS82NzQwNDA0LmdpZg==/original/twxmU4.gif') },
@@ -581,7 +533,7 @@ export default function ResourcesPage() {
 
   return (
     <main className="bg-[#1a1a1a]" style={{ zoom: 0.9 }}>
-      <SideNav />
+      <SideNav sections={navSections} />
 
       <section className="px-5 py-14 md:px-10 md:py-16">
         <div className="mx-auto flex max-w-7xl flex-col gap-5">

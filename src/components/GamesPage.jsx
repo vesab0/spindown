@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { GAMES } from '../data/gamesData'
+import SideNav from './SideNav'
 import { loadGalleryImages, getPlaceholderGallery } from '../utils/loadGalleryImages'
 
 function Gallery({ item, w = 1200, h = 700 }) {
@@ -203,6 +204,7 @@ export default function GamesPage() {
 
   return (
     <main className="bg-[#1a1a1a] px-5 py-14 md:px-10 md:py-16">
+      <SideNav sections={GAMES.map((g) => ({ id: g.id, label: g.title }))} />
       <div className="mx-auto max-w-7xl text-white">
         <p className="font-akshar text-[18px] font-bold uppercase tracking-[0.18em] text-[#60BAFF] md:text-[22px]">Spindown Game Jam</p>
         <h1 className="font-akshar text-[44px] font-bold leading-[0.92] sm:text-[56px] md:text-[72px]">Game Jam Games</h1>
@@ -217,7 +219,7 @@ export default function GamesPage() {
             const gameAspect = game.stage ? `${game.stage.width} / ${game.stage.height}` : '16 / 9'
 
             return (
-              <div key={game.id} className={`p-4 grid gap-6 sm:p-6 ${isWinner ? 'bg-white/[0.05] border border-white/10' : 'bg-white/[0.03]'} ${isWinner ? 'md:grid-cols-1' : 'md:grid-cols-[1.7fr_1fr]'}`}>
+              <div key={game.id} id={game.id} className={`scroll-mt-8 p-4 grid gap-6 sm:p-6 ${isWinner ? 'bg-white/[0.05] border border-white/10' : 'bg-white/[0.03]'} ${isWinner ? 'md:grid-cols-1' : 'md:grid-cols-[1.7fr_1fr]'}`}>
                 <div className="flex flex-col gap-4">
                   <div
                     className="relative w-full bg-[#0d0d0d] shadow-[0_8px_0_#651014] overflow-hidden"

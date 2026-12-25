@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import SideNav from './SideNav'
 import { NIGHTS } from '../data/nightsData'
 
 function Detail({ label, value }) {
@@ -14,7 +15,7 @@ function NightBlock({ night, onOpen }) {
   const hasPhotos = night.photos.length > 0
   const { game } = night
   return (
-    <article className="flex flex-col gap-8 bg-white/[0.05] p-4 sm:p-6 md:p-8">
+    <article id={`night-${night.number}`} className="scroll-mt-8 flex flex-col gap-8 bg-white/[0.05] p-4 sm:p-6 md:p-8">
       <div className="grid gap-8 md:grid-cols-[380px_1fr] md:items-center md:gap-12">
         {night.poster && (
           <div className="w-full max-w-[380px] bg-[#0d0d0d] shadow-[0_8px_0_#651014]">
@@ -102,6 +103,7 @@ export default function NightsPage() {
 
   return (
     <main className="min-h-screen bg-[#1a1a1a] px-6 py-12 md:px-10 md:py-20">
+      <SideNav sections={NIGHTS.map((n) => ({ id: `night-${n.number}`, label: `Night ${n.number}` }))} />
       <div className="mx-auto flex max-w-7xl flex-col gap-10 md:gap-14">
         <header className="flex flex-col items-center gap-4">
           <h1>
