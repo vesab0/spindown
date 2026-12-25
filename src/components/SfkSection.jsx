@@ -2,17 +2,17 @@ import LabelValue from './LabelValue'
 
 export default function SfkSection() {
   return (
-    <section className="relative overflow-hidden bg-[#60BAFF] py-16 md:py-24">
+    <section className="relative overflow-hidden bg-[#1a1a1a] py-16 md:py-24">
       <div className="relative mx-auto max-w-5xl px-6 md:px-10">
         <div className="flex flex-col gap-6 md:max-w-2xl">
           <h2 className="font-akshar text-[44px] font-bold leading-[0.92] text-white md:text-[72px]">
-            JOIN US IN THE 11th
+            WE WERE AT THE 11th
             <br />
             EDITION OF SFK!
           </h2>
           <p className="font-akshar text-[24px] font-bold leading-relaxed text-white">
-            We will be in FLOSSK's SFK conference to showcase games created by our community. Learn more and grab your
-            tickets{' '}
+            We were at FLOSSK's SFK conference, where we showcased games created by our community. Learn more about
+            SFK{' '}
             <a
               href="https://sfk.flossk.org/"
               target="_blank"

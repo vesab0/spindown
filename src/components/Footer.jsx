@@ -5,6 +5,7 @@ export default function Footer() {
       links: [
         { label: 'Resources', href: '#resources' },
         { label: 'Games', href: '#games' },
+        { label: 'Nights', href: '#nights' },
       ],
     },
     {

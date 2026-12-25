@@ -3,6 +3,7 @@ import { useState } from 'react'
 const NAV_ITEMS = [
   { label: 'Resources', href: '#resources' },
   { label: 'Games', href: '#games' },
+  { label: 'Nights', href: '#nights' },
 ]
 
 export default function Navbar() {

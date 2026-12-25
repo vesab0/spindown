@@ -12,7 +12,7 @@ export default function D20({ mouseDelta, spinKick, onSpinSettle }) {
   const geo = useMemo(() => new THREE.IcosahedronGeometry(1.9, 0), [])
   const edgesGeo = useMemo(() => new THREE.EdgesGeometry(geo), [geo])
 
-  useFrame(() => {
+  useFrame((state) => {
     if (!groupRef.current) return
 
     if (spinKick.current) {
@@ -32,16 +32,23 @@ export default function D20({ mouseDelta, spinKick, onSpinSettle }) {
       }
     }
 
-    const sensitivity = 2
+    // Mouse drags add momentum; friction lets the die keep gliding after you stop
+    const sensitivity = 1
     mouseVel.current.y += mouseDelta.current.x * sensitivity
     mouseVel.current.x += mouseDelta.current.y * sensitivity
     mouseDelta.current.x = 0
     mouseDelta.current.y = 0
-    mouseVel.current.x *= 0.3
-    mouseVel.current.y *= 0.3
+    mouseVel.current.x *= 0.8
+    mouseVel.current.y *= 0.8
 
-    rot.current.x += kickVel.current.x + mouseVel.current.x
-    rot.current.y += kickVel.current.y + mouseVel.current.y
+    // Gentle idle drift so it's never static
+    const t = state.clock.elapsedTime
+    rot.current.x += kickVel.current.x + mouseVel.current.x + 0.0003
+    rot.current.y += kickVel.current.y + mouseVel.current.y + 0.0006
+
+    const targetScale = 1 + Math.sin(t * 1.5) * 0.015
+    groupRef.current.scale.setScalar(targetScale)
+    groupRef.current.position.y = Math.sin(t * 1.2) * 0.12
 
     groupRef.current.rotation.x = rot.current.x
     groupRef.current.rotation.y = rot.current.y

@@ -29,3 +29,5 @@ scripts/capture-dice-video*.mjs
 
 # Chrome binary (too large for GitHub)
 chrome/
+
+!public/nights/*.mp4

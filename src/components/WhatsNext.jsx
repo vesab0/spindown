@@ -19,7 +19,7 @@ export default function WhatsNext() {
   }, [])
 
   return (
-    <section className="bg-[#60BAFF] px-6 py-16 md:px-10 md:py-24">
+    <section className="bg-[#1a1a1a] px-6 py-16 md:px-10 md:py-24">
       <div className="mx-auto flex max-w-5xl flex-col items-center">
         <Eyebrow light>WHAT&apos;S NEXT?</Eyebrow>
 
