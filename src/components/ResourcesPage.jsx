@@ -183,7 +183,7 @@ const learnSections = [
   {
     id: 'design',
     title: 'Game design',
-    intro: 'Before you touch an engine, get a feel for what makes a game actually good. Start with the video, then dig in.',
+    intro: 'Before you touch an engine, get a feel for what makes a game actually good.',
     featured: designFeatured,
     groups: designGroups,
     extraGroups: designExtraGroups,
@@ -192,7 +192,7 @@ const learnSections = [
   {
     id: 'godot',
     title: 'Learn Godot',
-    intro: 'A path from never opening the editor to shipping something. Watch, read, and jump to whatever you need.',
+    intro: 'A path from never opening the editor to making a game.',
     featured: godotFeatured,
     groups: godotGroups,
     extraGroups: godotExtraGroups,
@@ -639,7 +639,7 @@ export default function ResourcesPage() {
             Game Examples
           </h2>
           <p className="mt-3 max-w-3xl font-akshar text-[22px] leading-tight text-white/75 md:text-[28px]">
-            Get an idea of the scale you are working with. These were all made small and finished, so don't think too big.
+            Get an idea of the scale you are working with.
           </p>
 
           <div className="mt-10">
