@@ -1,11 +1,10 @@
-import Eyebrow from './Eyebrow'
 import LabelValue from './LabelValue'
 
 export default function GameJamSection() {
   return (
     <section className="bg-[#60BAFF] px-6 py-16 md:px-10 md:py-24">
       <div className="mx-auto max-w-5xl">
-        <Eyebrow light large>SPINDOWN GAME JAM</Eyebrow>
+        <h2 className="font-akshar text-[44px] font-bold leading-[0.92] text-white md:text-[72px]">SPINDOWN GAME JAM</h2>
 
         <div className="mt-8 flex flex-col items-start gap-12 md:mt-12 md:flex-row md:items-center md:gap-16">
           <img
